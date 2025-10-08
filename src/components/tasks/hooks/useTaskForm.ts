@@ -1,0 +1,113 @@
+import { createNewTask, editTask } from "@/services/api";
+import { useTaskStore } from "@/stores/TaskStore";
+import dayjs from "dayjs";
+import { useState } from "react";
+import { useNavigate } from "react-router";
+
+const useTaskForm = (props) => {
+	const navigate = useNavigate();
+	const {updateTask, addTask} = useTaskStore((state) => state);
+ 	const { isEditing = false, initialValues = {} } = props;
+	const [formData, setFormData] = useState({
+		title: initialValues.title || '',
+		description: initialValues.description || '',
+		dueDate: initialValues.dueDate || '',
+		isCompleted: initialValues.isCompleted || false,
+	});
+  type TaskFormErrors = {
+    [key: string]: string | undefined;
+  };
+
+  const [errors, setErrors] = useState<TaskFormErrors>({});
+	const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleInputChange = (field: string) => (value: string | boolean) => {
+    setFormData({
+      ...formData,
+      [field]: value
+    });
+    // Clear error when user starts typing
+    if (errors[field]) {
+      setErrors({
+        ...errors,
+        [field]: ''
+      });
+    }
+  };
+
+	const validateForm = () => {
+    const newErrors: TaskFormErrors = {};
+    
+    if (!formData.title) {
+      newErrors.title = 'Title is required';
+    }
+
+		if (formData.title.length > 50) {
+      newErrors.title = 'Title must be at most 50 characters';
+    }
+
+    if (!formData.description) {
+      newErrors.description = 'Description is required';
+    }
+
+		if (formData.dueDate && dayjs(formData.dueDate).isBefore(dayjs())) {
+      newErrors.dueDate = 'Due date cannot be in the past';
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleFormSubmit = async () => {
+    if (!validateForm()) return;
+
+    setIsSubmitting(true);
+    const {success, result} = isEditing ? await editTask(formData, initialValues.id) : await createNewTask(formData);
+    if (success && result?.id) {
+			if (isEditing) {
+				updateTask(result.id, result);
+			} else {
+				addTask(result);
+			}
+			navigate(`/`);
+    }
+    setIsSubmitting(false);
+  };
+
+	const handleResetClick = () => {
+		setErrors({});
+
+		setFormData({
+			title:  isEditing ? initialValues.title : '',
+			description: isEditing ? initialValues.description : '',
+			dueDate: isEditing ? initialValues.dueDate : '',
+			isCompleted: initialValues.isCompleted || false,
+		});
+	};
+
+  const disabled =
+    formData.title === '' ||
+    formData.description === '' ||
+		(initialValues && initialValues.title === formData.title && initialValues.description === formData.description && initialValues.isCompleted === formData.isCompleted && (initialValues.dueDate === formData.dueDate || (!initialValues.dueDate && formData.dueDate === '')));
+
+  const canReset = initialValues
+    ? formData.title !== initialValues.title ||
+      formData.description !== initialValues.description ||
+      formData.isCompleted !== initialValues.isCompleted ||
+      formData.dueDate !== initialValues.dueDate
+    : formData.title !== '' || formData.description !== '' || formData.dueDate !== '';
+
+	return {
+		formData,
+		errors,
+		isSubmitting,
+		handleInputChange,
+		handleFormSubmit,
+		handleResetClick,
+		isEditing,
+		disabled,
+    canReset
+	};
+};
+
+export default useTaskForm;
