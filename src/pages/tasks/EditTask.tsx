@@ -1,10 +1,15 @@
-import { Box, Typography, Paper, Grid, Link, Container } from "@mui/material";
+import { Box, Typography, Paper, Grid, Container } from "@mui/material";
 import TaskForm from "../../components/tasks/TaskForm";
 import useEditTask from "./hooks/useEditTask";
 import CustomButton from "@/components/common/CustomButton";
+import LoadingSpinner from "@/components/common/LoadingSpinner";
 
 const EditTask = () => {
-  const { goBack, task } = useEditTask();
+  const { goBack, task, loading } = useEditTask();
+
+  if (loading) {
+    return <LoadingSpinner message="Loading task..." />;
+  }
 
   if (!task) {
     return (
@@ -28,6 +33,7 @@ const EditTask = () => {
                 onClickFunc={goBack}
                 buttonText="Return Home"
                 variant="contained"
+                testId="return-home"
               />
             </Container>
           </Paper>
@@ -50,6 +56,7 @@ const EditTask = () => {
               }}
               buttonText="&larr; Back"
               variant="text"
+              testId="back-button"
             />
             <Typography
               variant="h4"

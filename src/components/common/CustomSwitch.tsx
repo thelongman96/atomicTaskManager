@@ -17,7 +17,7 @@ const CustomSwitch = ({
         checked={value}
         onChange={onClickFunc}
         slotProps={{ input: { "aria-label": "controlled" } }}
-        aria-label="Set Task to Completed"
+        aria-label={`custom-switch-${label}`}
         disabled={disabled}
         aria-checked={value}
       />

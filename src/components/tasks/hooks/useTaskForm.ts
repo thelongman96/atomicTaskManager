@@ -3,16 +3,18 @@ import { useTaskStore } from "@/stores/TaskStore";
 import dayjs from "dayjs";
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import { isEmpty } from "lodash";
+import type { Task, FormData } from "@/types/TaskTypes";
 
-const useTaskForm = (props) => {
+const useTaskForm = (props: { isEditing: boolean; initialValues?: Task }) => {
 	const navigate = useNavigate();
 	const {updateTask, addTask} = useTaskStore((state) => state);
- 	const { isEditing = false, initialValues = {} } = props;
-	const [formData, setFormData] = useState({
-		title: initialValues.title || '',
-		description: initialValues.description || '',
-		dueDate: initialValues.dueDate || '',
-		isCompleted: initialValues.isCompleted || false,
+ 	const { isEditing = false, initialValues } = props;
+	const [formData, setFormData] = useState<FormData>({
+		title: initialValues?.title || '',
+		description: initialValues?.description || '',
+		dueDate: initialValues?.dueDate || undefined,
+		isCompleted: initialValues?.isCompleted || false,
 	});
   type TaskFormErrors = {
     [key: string]: string | undefined;
@@ -62,7 +64,7 @@ const useTaskForm = (props) => {
     if (!validateForm()) return;
 
     setIsSubmitting(true);
-    const {success, result} = isEditing ? await editTask(formData, initialValues.id) : await createNewTask(formData);
+    const {success, result} = isEditing && initialValues ? await editTask(formData, initialValues.id) : await createNewTask(formData);
     if (success && result?.id) {
 			if (isEditing) {
 				updateTask(result.id, result);
@@ -76,26 +78,25 @@ const useTaskForm = (props) => {
 
 	const handleResetClick = () => {
 		setErrors({});
-
 		setFormData({
-			title:  isEditing ? initialValues.title : '',
-			description: isEditing ? initialValues.description : '',
-			dueDate: isEditing ? initialValues.dueDate : '',
-			isCompleted: initialValues.isCompleted || false,
+			title: initialValues?.title || '',
+			description: initialValues?.description || '',
+			dueDate: initialValues?.dueDate || undefined,
+			isCompleted: initialValues?.isCompleted || false,
 		});
 	};
 
   const disabled =
     formData.title === '' ||
     formData.description === '' ||
-		(initialValues && initialValues.title === formData.title && initialValues.description === formData.description && initialValues.isCompleted === formData.isCompleted && (initialValues.dueDate === formData.dueDate || (!initialValues.dueDate && formData.dueDate === '')));
+		(initialValues && initialValues.title === formData.title && initialValues.description === formData.description && initialValues.isCompleted === formData.isCompleted && (initialValues.dueDate === formData.dueDate || (!initialValues.dueDate && formData.dueDate === undefined)));
 
-  const canReset = initialValues
-    ? formData.title !== initialValues.title ||
-      formData.description !== initialValues.description ||
-      formData.isCompleted !== initialValues.isCompleted ||
-      formData.dueDate !== initialValues.dueDate
-    : formData.title !== '' || formData.description !== '' || formData.dueDate !== '';
+  const canReset = !isEmpty(initialValues)
+    ? formData.title !== initialValues?.title ||
+      formData.description !== initialValues?.description ||
+      formData.isCompleted !== initialValues?.isCompleted ||
+      formData.dueDate !== initialValues?.dueDate
+    : formData.title !== '' || formData.description !== '' || formData.dueDate !== undefined;
 
 	return {
 		formData,

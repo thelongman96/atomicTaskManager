@@ -1,4 +1,4 @@
-import { Box } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs from "dayjs";
 
@@ -8,7 +8,7 @@ const CustomTextInput = ({
   onChangeFunc,
   errors,
 }: {
-  value: string | null;
+  value: Date | string | undefined;
   label: string;
   errors?: Array<string>;
   onChangeFunc: (value: dayjs.Dayjs | null) => void;
@@ -25,16 +25,15 @@ const CustomTextInput = ({
       />
       {errorsArray.length > 0 &&
         errorsArray.map((error, index) => (
-          <p
+          <Typography
             key={index}
-            style={{
-              color: "red",
-              margin: "3px 14px 0 14px",
-              fontSize: "0.75rem",
-            }}
+            variant="h6"
+            color="red"
+            margin="3px 14px 0 14px"
+            fontSize="0.75rem"
           >
             {error}
-          </p>
+          </Typography>
         ))}
     </Box>
   );

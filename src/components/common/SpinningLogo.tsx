@@ -6,11 +6,11 @@ const SpinningLogo = () => {
     <CardMedia
       component="img"
       image={imageUrl}
-      alt="Spinning image"
+      alt="Spinning Logo"
       sx={{
-        width: 100, // Example size
-        height: 100, // Example size
-        animation: "spin 2s linear infinite", // Name, duration, timing function, and loop
+        width: 100,
+        height: 100,
+        animation: "spin 2s linear infinite",
       }}
     />
   );

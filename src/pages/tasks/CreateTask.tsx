@@ -1,4 +1,4 @@
-import { Box, Typography, Paper, Grid, Link, Container } from "@mui/material";
+import { Box, Typography, Paper, Grid, Container } from "@mui/material";
 import TaskForm from "../../components/tasks/TaskForm";
 import useCreateTask from "./hooks/useCreateTask";
 import CustomButton from "@/components/common/CustomButton";
@@ -19,6 +19,7 @@ const CreateTask = () => {
               }}
               buttonText="&larr; Back"
               variant="text"
+              testId="back-button"
             />
             <Typography
               variant="h4"

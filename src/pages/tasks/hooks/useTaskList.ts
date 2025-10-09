@@ -8,12 +8,10 @@ const useTaskList = () => {
 	  const nodeRefs = useRef<
     Record<string, React.RefObject<HTMLDivElement | null>>
   >({});
-	const { tasks, storeTasks } = useTaskStore((state) => state);
-	const [loading, setLoading] = useState(true);
-	const [showDeleteModal, setShowDeleteModal] = useState(false);
+	const { tasks, storeTasks, deleteTask } = useTaskStore((state) => state);
+	const [loading, setLoading] = useState<boolean>(true);
+	const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false);
 	const [taskToDelete, setTaskToDelete] = useState<string | null>(null);
-
-	const { deleteTask } = useTaskStore((state) => state);
 
 	const fetchTaskData = useCallback(async() => {
 		setLoading(true);

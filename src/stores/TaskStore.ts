@@ -1,10 +1,8 @@
-import type { Task } from "@/types/Task";
+import type { Task } from "@/types/TaskTypes";
 import { create } from "zustand";
-import { persist } from 'zustand/middleware';
 
 interface TaskStoreState {
 	tasks: Task[];
-	hasHydrated: boolean;
 }
 
 interface TaskStoreActions {
@@ -12,16 +10,13 @@ interface TaskStoreActions {
 	addTask: (task: Task) => void;
 	updateTask: (id: string, updatedTask: Task) => void;
 	deleteTask: (id: string) => void;
-	setHasHydratedTrue: () => void;
 }
 
 type TaskStore = TaskStoreState & TaskStoreActions;
 
 export const useTaskStore = create<TaskStore>()(
-  persist(
 	(set) => ({
 	  tasks: [],
-	  hasHydrated: false,
 	  storeTasks: (tasks: Task[]) => set(() => ({ tasks })),
 	  addTask: (task: Task) => set((state) => ({
 			tasks: [...state.tasks, { ...task }]
@@ -32,15 +27,5 @@ export const useTaskStore = create<TaskStore>()(
 	  deleteTask: (id: string) => set((state) => ({
 			tasks: state.tasks.filter((task: Task) => task.id !== id)
 	  })),
-	  setHasHydratedTrue: () => set({ hasHydrated: true }),
 	}),
-	{
-	  name: 'task-storage',
-	  onRehydrateStorage: (state) => {
-			return () => {
-				state?.setHasHydratedTrue();
-			};
-	  },
-	}
-  )
 );

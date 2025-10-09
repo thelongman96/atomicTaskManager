@@ -10,16 +10,16 @@ import {
   DialogContent,
   DialogContentText,
   DialogActions,
-  Button,
   Fab,
 } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import TaskListItem from "../../components/tasks/TaskListItem";
-import SpinningLogo from "@/components/common/SpinningLogo";
 import { Add } from "@mui/icons-material";
 import { CSSTransition, TransitionGroup } from "react-transition-group";
 import "./styles/TaskList.css";
 import { createRef } from "react";
+import CustomButton from "@/components/common/CustomButton";
+import LoadingSpinner from "@/components/common/LoadingSpinner";
 
 const Tasklist = () => {
   const {
@@ -52,41 +52,29 @@ const Tasklist = () => {
         >
           Atomic Task Manager
         </Typography>
-        <Button
-          variant="contained"
+        <CustomButton
+          buttonText="Add New Task"
           startIcon={<Add />}
-          onClick={() => handleCreateClick()}
+          onClickFunc={() => handleCreateClick()}
           sx={{ display: { xs: "none", sm: "flex" } }}
-          data-testid="add-task-button"
-          data-cy="add-task-button"
-        >
-          Add New Task
-        </Button>
+          testId="add-task"
+        />
       </Box>
       {loading ? (
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            gap: 2,
-            flexDirection: "column",
-            mt: 10,
-          }}
-        >
-          <Typography
-            variant="body1"
-            color="text.secondary"
-            fontSize={18}
-            fontWeight={800}
-          >
-            Loading tasks...
-          </Typography>
-          <SpinningLogo />
-        </Box>
+        <LoadingSpinner message="Loading tasks..." />
       ) : !tasks || tasks?.length === 0 ? (
         <Card>
-          <CardContent sx={{ textAlign: "center", py: 8 }}>
+          <CardContent
+            sx={{
+              textAlign: "center",
+              height: 200,
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: 2,
+            }}
+          >
             <Typography variant="h6" color="text.secondary">
               No tasks found. Create your first task to get started!
             </Typography>
@@ -137,18 +125,20 @@ const Tasklist = () => {
           </DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleClose} data-testid="cancel-button">
-            Cancel
-          </Button>
-          <Button
+          <CustomButton
+            buttonText="Cancel"
+            onClickFunc={handleClose}
+            variant="text"
+            testId="cancel-button"
+          />
+          <CustomButton
+            buttonText="Delete"
+            onClickFunc={handleDeleteTask}
             variant="contained"
+            sx={{ backgroundColor: "error.main" }}
+            testId="confirm-delete-button"
             color="error"
-            onClick={handleDeleteTask}
-            autoFocus
-            data-testid="confirm-delete-button"
-          >
-            Delete
-          </Button>
+          />
         </DialogActions>
       </Dialog>
       <Fab
@@ -158,9 +148,6 @@ const Tasklist = () => {
           display: {
             xs: "flex",
             sm: "none",
-            md: "none",
-            lg: "none",
-            xl: "none",
           },
           position: "fixed",
           top: 70,

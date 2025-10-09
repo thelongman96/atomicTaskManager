@@ -9,6 +9,9 @@ const CustomButton = ({
   variant = "outlined",
   sx,
   ariaLabel,
+  testId,
+  startIcon,
+  color,
 }: {
   buttonText: string;
   onClickFunc?: () => void;
@@ -18,6 +21,16 @@ const CustomButton = ({
   variant?: "text" | "outlined" | "contained";
   sx?: object;
   ariaLabel?: string;
+  testId?: string;
+  startIcon?: React.ReactNode;
+  color?:
+    | "inherit"
+    | "primary"
+    | "secondary"
+    | "success"
+    | "error"
+    | "info"
+    | "warning";
 }) => {
   return (
     <Box>
@@ -27,10 +40,12 @@ const CustomButton = ({
         onClick={onClickFunc}
         loading={isLoading}
         disabled={disabled}
-        data-testid={`${buttonText}_btn`}
+        data-testid={testId}
+        data-cy={`${testId}_btn`}
         sx={sx}
-        aria-label={`${ariaLabel ?? buttonText} button`}
-        data-cy={`${buttonText}_btn`}
+        aria-label={ariaLabel ? ariaLabel : buttonText}
+        startIcon={startIcon}
+        color={color}
       >
         {buttonText}
       </Button>

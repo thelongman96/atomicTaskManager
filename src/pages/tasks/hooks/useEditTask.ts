@@ -1,26 +1,29 @@
 import { fetchSingleTask } from "@/services/api";
 import { useTaskStore } from "@/stores/TaskStore";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 
 const useEditTask = () => {
   const { taskId } = useParams<string>();
 	const navigate = useNavigate();
-	const [task, setTask] = useState(useTaskStore((state) => {return state.tasks.find(t => t.id === taskId)}));
-	
+	const [loading, setLoading] = useState<boolean>(true);
+	const [task, setTask] = useState(useTaskStore((state) => state.tasks.find((t) => t.id === taskId)) || null);
+
+	const fetchTaskData = useCallback(async () => {
+		setLoading(true);
+		if (taskId) {
+			const { success, result } = await fetchSingleTask(taskId);
+			if (success && result) {
+				setTask(result);
+			}
+		}
+		setLoading(false);
+	}, [taskId]);
 
 	useEffect(() => {
-		if (taskId) {
-			fetchSingleTask(taskId).then((res) => {
-				if (res.success && res.result) {
-					setTask(res.result);
-				} else {
-					navigate('/');
-				}
-			});
-		}
-	}, [taskId, navigate]);
+		fetchTaskData();
+	}, [fetchTaskData, taskId]);
 
 	const goBack = () => {
 		navigate('/');
@@ -28,7 +31,8 @@ const useEditTask = () => {
 
 	return {
 		goBack,
-		task
+		task,
+		loading
 	};
 };
 

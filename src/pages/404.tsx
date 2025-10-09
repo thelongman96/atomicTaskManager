@@ -25,6 +25,7 @@ const NotFoundPage = () => {
               onClickFunc={goBack}
               buttonText="Return Home"
               variant="contained"
+              testId="return-home"
             />
           </Container>
         </Paper>

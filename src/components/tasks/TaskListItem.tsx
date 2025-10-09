@@ -15,7 +15,7 @@ import {
   CheckCircle,
   RadioButtonUnchecked,
 } from "@mui/icons-material";
-import type { Task } from "@/types/Task";
+import type { Task } from "@/types/TaskTypes";
 import useTaskListItem from "./hooks/useTaskListItem";
 
 const TaskListItem = ({

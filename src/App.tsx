@@ -17,16 +17,12 @@ import SpinningLogo from "./components/common/SpinningLogo";
 const theme = createTheme({
   components: {
     MuiCardMedia: {
-      // Or MuiBox, etc.
       styleOverrides: {
         root: {
-          // Example for CardMedia
           "@keyframes spin": {
-            // This might not be directly supported, see below
             from: { transform: "rotate(0deg)" },
             to: { transform: "rotate(360deg)" },
           },
-          // ... other styles
         },
       },
     },
@@ -58,7 +54,7 @@ function App() {
             </Routes>
           </Suspense>
         </BrowserRouter>
-        <ToastContainer />
+        <ToastContainer position="bottom-right" />
       </LocalizationProvider>
     </ThemeProvider>
   );

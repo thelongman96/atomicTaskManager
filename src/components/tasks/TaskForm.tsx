@@ -4,8 +4,9 @@ import CustomButton from "@/components/common/CustomButton";
 import useTaskForm from "./hooks/useTaskForm";
 import CustomDatePicker from "@/components/common/CustomDatePicker";
 import CustomSwitch from "@/components/common/CustomSwitch";
+import type { Task } from "@/types/TaskTypes";
 
-const TaskForm = (props) => {
+const TaskForm = (props: { isEditing: boolean; initialValues?: Task }) => {
   const {
     handleFormSubmit,
     handleInputChange,
@@ -67,22 +68,24 @@ const TaskForm = (props) => {
 
       <Box sx={{ display: "flex", justifyContent: "flex-start", gap: 2 }}>
         {handleResetClick && (
-          <div style={{ width: "100px" }}>
+          <Box style={{ width: "100px" }}>
             <CustomButton
               disabled={isSubmitting || !canReset}
               buttonText="Reset"
               onClickFunc={handleResetClick}
+              testId="reset"
             />
-          </div>
+          </Box>
         )}
-        <div style={{ width: "100px" }}>
+        <Box sx={{ width: "100px" }}>
           <CustomButton
             buttonText={isEditing ? "Update" : "Create"}
             isLoading={isSubmitting}
             onClickFunc={handleFormSubmit}
             disabled={isSubmitting || disabled}
+            testId="submit"
           />
-        </div>
+        </Box>
       </Box>
     </Box>
   );
