@@ -6,7 +6,9 @@ const useTaskListItem = () => {
 	const { updateTask } = useTaskStore();
 	const { tasks } = useTaskStore((state) => state);
 	const [updating, setUpdating] = useState(false);
+
 	const updateCompleteStatus = async (id: string, isCompleted: boolean) => {
+		// Update task completion status
 		setUpdating(true);
 		const taskToUpdate = tasks.find(t => t.id === id);
 		if (taskToUpdate) {

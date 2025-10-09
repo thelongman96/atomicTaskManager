@@ -1,5 +1,6 @@
 import { Box, Typography } from "@mui/material";
 import SpinningLogo from "@/components/common/SpinningLogo";
+// Reusable Loading Spinner Component
 
 const LoadingSpinner = ({ message }: { message: string }) => {
   return (

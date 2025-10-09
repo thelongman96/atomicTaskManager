@@ -1,4 +1,5 @@
 import { Switch, Box } from "@mui/material";
+// Reusable Switch Component
 
 const CustomSwitch = ({
   value,

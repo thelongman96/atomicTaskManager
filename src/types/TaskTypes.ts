@@ -17,6 +17,7 @@ export interface TaskFormErrors {
   title?: string;
   description?: string;
   dueDate?: string;
+  [key: string]: string | undefined;
 }
 
 export interface ApiResponse<T> {

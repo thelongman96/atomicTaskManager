@@ -1,5 +1,6 @@
 import { CardMedia } from "@mui/material";
 const imageUrl = "/circle3.png";
+// Spinning Logo Component
 
 const SpinningLogo = () => {
   return (

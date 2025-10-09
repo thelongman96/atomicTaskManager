@@ -4,26 +4,27 @@ import dayjs from "dayjs";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { isEmpty } from "lodash";
-import type { Task, FormData } from "@/types/TaskTypes";
+import type { Task, FormData, TaskFormErrors } from "@/types/TaskTypes";
 
 const useTaskForm = (props: { isEditing: boolean; initialValues?: Task }) => {
 	const navigate = useNavigate();
 	const {updateTask, addTask} = useTaskStore((state) => state);
  	const { isEditing = false, initialValues } = props;
+
+  // Form state
 	const [formData, setFormData] = useState<FormData>({
 		title: initialValues?.title || '',
 		description: initialValues?.description || '',
 		dueDate: initialValues?.dueDate || undefined,
 		isCompleted: initialValues?.isCompleted || false,
 	});
-  type TaskFormErrors = {
-    [key: string]: string | undefined;
-  };
+
 
   const [errors, setErrors] = useState<TaskFormErrors>({});
 	const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleInputChange = (field: string) => (value: string | boolean) => {
+    // Update form data
     setFormData({
       ...formData,
       [field]: value
@@ -38,21 +39,26 @@ const useTaskForm = (props: { isEditing: boolean; initialValues?: Task }) => {
   };
 
 	const validateForm = () => {
+    // Basic validation
     const newErrors: TaskFormErrors = {};
     
     if (!formData.title) {
+      // Title is required
       newErrors.title = 'Title is required';
     }
 
 		if (formData.title.length > 50) {
+      // Title max length 50 chars
       newErrors.title = 'Title must be at most 50 characters';
     }
 
     if (!formData.description) {
+      // Description is required
       newErrors.description = 'Description is required';
     }
 
 		if (formData.dueDate && dayjs(formData.dueDate).isBefore(dayjs())) {
+      // Due date cannot be in the past if set
       newErrors.dueDate = 'Due date cannot be in the past';
     }
 
@@ -77,6 +83,7 @@ const useTaskForm = (props: { isEditing: boolean; initialValues?: Task }) => {
   };
 
 	const handleResetClick = () => {
+    //set form data back to initial values
 		setErrors({});
 		setFormData({
 			title: initialValues?.title || '',

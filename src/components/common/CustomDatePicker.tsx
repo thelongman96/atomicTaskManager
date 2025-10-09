@@ -1,8 +1,9 @@
 import { Box, Typography } from "@mui/material";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs from "dayjs";
+//Reusable Date Picker Component
 
-const CustomTextInput = ({
+const CustomDatePicker = ({
   value,
   label,
   onChangeFunc,
@@ -39,4 +40,4 @@ const CustomTextInput = ({
   );
 };
 
-export default CustomTextInput;
+export default CustomDatePicker;
