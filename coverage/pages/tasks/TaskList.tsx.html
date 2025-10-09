@@ -23,9 +23,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">87.5% </span>
+                <span class="strong">99.26% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>126/144</span>
+                <span class='fraction'>135/136</span>
             </div>
         
             
@@ -44,9 +44,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">87.5% </span>
+                <span class="strong">99.26% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>126/144</span>
+                <span class='fraction'>135/136</span>
             </div>
         
             
@@ -227,19 +227,8 @@
 <a name='L162'></a><a href='#L162'>162</a>
 <a name='L163'></a><a href='#L163'>163</a>
 <a name='L164'></a><a href='#L164'>164</a>
-<a name='L165'></a><a href='#L165'>165</a>
-<a name='L166'></a><a href='#L166'>166</a>
-<a name='L167'></a><a href='#L167'>167</a>
-<a name='L168'></a><a href='#L168'>168</a>
-<a name='L169'></a><a href='#L169'>169</a>
-<a name='L170'></a><a href='#L170'>170</a>
-<a name='L171'></a><a href='#L171'>171</a>
-<a name='L172'></a><a href='#L172'>172</a>
-<a name='L173'></a><a href='#L173'>173</a>
-<a name='L174'></a><a href='#L174'>174</a>
-<a name='L175'></a><a href='#L175'>175</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<a name='L165'></a><a href='#L165'>165</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -302,28 +291,19 @@
 <span class="cline-any cline-yes">6x</span>
 <span class="cline-any cline-yes">6x</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-yes">6x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
@@ -423,17 +403,16 @@ import {
   DialogContent,
   DialogContentText,
   DialogActions,
-  Button,
   Fab,
 } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import TaskListItem from "../../components/tasks/TaskListItem";
-import SpinningLogo from "@/components/common/SpinningLogo";
 import { Add } from "@mui/icons-material";
 import { CSSTransition, TransitionGroup } from "react-transition-group";
 import "./styles/TaskList.css";
 import { createRef } from "react";
 import CustomButton from "@/components/common/CustomButton";
+import LoadingSpinner from "@/components/common/LoadingSpinner";
 &nbsp;
 const Tasklist = () =&gt; {
   const {
@@ -471,33 +450,24 @@ const Tasklist = () =&gt; {
           startIcon={&lt;Add /&gt;}
           onClickFunc={() =&gt; handleCreateClick()}
           sx={{ display: { xs: "none", sm: "flex" } }}
-          testId="add-task-button"
+          testId="add-task"
         /&gt;
       &lt;/Box&gt;
       {<span class="branch-0 cbranch-no" title="branch not covered" >loading ? (</span>
-<span class="cstat-no" title="statement not covered" >        &lt;Box</span>
-<span class="cstat-no" title="statement not covered" >          sx={{</span>
-<span class="cstat-no" title="statement not covered" >            display: "flex",</span>
-<span class="cstat-no" title="statement not covered" >            justifyContent: "center",</span>
-<span class="cstat-no" title="statement not covered" >            alignItems: "center",</span>
-<span class="cstat-no" title="statement not covered" >            gap: 2,</span>
-<span class="cstat-no" title="statement not covered" >            flexDirection: "column",</span>
-<span class="cstat-no" title="statement not covered" >            mt: 10,</span>
-<span class="cstat-no" title="statement not covered" >          }}</span>
-        &gt;
-<span class="cstat-no" title="statement not covered" >          &lt;Typography</span>
-<span class="cstat-no" title="statement not covered" >            variant="body1"</span>
-<span class="cstat-no" title="statement not covered" >            color="text.secondary"</span>
-<span class="cstat-no" title="statement not covered" >            fontSize={18}</span>
-<span class="cstat-no" title="statement not covered" >            fontWeight={800}</span>
-<span class="cstat-no" title="statement not covered" >          &gt;</span>
-            Loading tasks...
-<span class="cstat-no" title="statement not covered" >          &lt;/Typography&gt;</span>
-<span class="cstat-no" title="statement not covered" >          &lt;SpinningLogo /&gt;</span>
-<span class="cstat-no" title="statement not covered" >        &lt;/Box&gt;</span>
+<span class="cstat-no" title="statement not covered" >        &lt;LoadingSpinner message="Loading tasks..." /&gt;</span>
       ) : !tasks || tasks?.length === 0 ? (
         &lt;Card&gt;
-          &lt;CardContent sx={{ textAlign: "center", py: 8 }}&gt;
+          &lt;CardContent
+            sx={{
+              textAlign: "center",
+              height: 200,
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: 2,
+            }}
+          &gt;
             &lt;Typography variant="h6" color="text.secondary"&gt;
               No tasks found. Create your first task to get started!
             &lt;/Typography&gt;
@@ -592,7 +562,7 @@ export default Tasklist;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-10-08T16:12:33.587Z
+                at 2025-10-09T09:12:54.381Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

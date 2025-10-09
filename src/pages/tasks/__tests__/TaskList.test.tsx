@@ -83,7 +83,7 @@ describe("TaskList", () => {
   it("clicking add button calls handleCreateClick", () => {
     mockedUseTaskList.mockImplementation(() => initialValues);
     const { getByTestId } = render(<TaskList />);
-    const addButton = getByTestId("add-task-button");
+    const addButton = getByTestId("add-task");
 
     fireEvent.click(addButton);
     expect(initialValues.handleCreateClick).toHaveBeenCalled();

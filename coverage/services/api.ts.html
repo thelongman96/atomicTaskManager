@@ -23,9 +23,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">14% </span>
+                <span class="strong">16.32% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>7/50</span>
+                <span class='fraction'>8/49</span>
             </div>
         
             
@@ -39,14 +39,14 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>0/5</span>
+                <span class='fraction'>0/6</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">14% </span>
+                <span class="strong">16.32% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>7/50</span>
+                <span class='fraction'>8/49</span>
             </div>
         
             
@@ -126,6 +126,19 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -151,21 +164,8 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -174,59 +174,59 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { getTasks, createTask, updateTask, deleteTask, getTaskById } from '@/services/mock-api';
-import type { Task } from '@/types/Task';
+import type { ApiResponse, Task } from '@/types/TaskTypes';
 import { toast } from 'react-toastify';
 &nbsp;
-export const fetchTasks = <span class="fstat-no" title="function not covered" >async () =&gt; {</span>
+const handleError = <span class="fstat-no" title="function not covered" >(message: string) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >	toast.error(message);</span>
+<span class="cstat-no" title="statement not covered" >	return { success: false, result: null };</span>
+<span class="cstat-no" title="statement not covered" >}</span>
+&nbsp;
+export const fetchTasks = <span class="fstat-no" title="function not covered" >async (): Promise&lt;ApiResponse&lt;Task[] | null&gt;&gt; =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >	try {</span>
 <span class="cstat-no" title="statement not covered" >		const response = await getTasks();</span>
 <span class="cstat-no" title="statement not covered" >		return {success: true, result: response};</span>
 <span class="cstat-no" title="statement not covered" >	} catch (error) {</span>
-<span class="cstat-no" title="statement not covered" >		toast.error(`Failed to fetch tasks: ${(error as Error).message}`);</span>
-<span class="cstat-no" title="statement not covered" >		return { success: false, result: null };</span>
+<span class="cstat-no" title="statement not covered" >		return handleError(`Failed to fetch tasks: ${(error as Error).message}`);</span>
 <span class="cstat-no" title="statement not covered" >	}</span>
 <span class="cstat-no" title="statement not covered" >}</span>
 &nbsp;
-export const fetchSingleTask = <span class="fstat-no" title="function not covered" >async (taskId: string) =&gt; {</span>
+export const fetchSingleTask = <span class="fstat-no" title="function not covered" >async (taskId: string): Promise&lt;ApiResponse&lt;Task | null&gt;&gt; =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >	try {</span>
 <span class="cstat-no" title="statement not covered" >		const response = await getTaskById(taskId);</span>
 <span class="cstat-no" title="statement not covered" >		return {success: true, result: response};</span>
 <span class="cstat-no" title="statement not covered" >	} catch (error) {</span>
-<span class="cstat-no" title="statement not covered" >		toast.error(`Failed to retrieve task: ${(error as Error).message}`);</span>
-<span class="cstat-no" title="statement not covered" >		return { success: false, result: null };</span>
+<span class="cstat-no" title="statement not covered" >		return handleError(`Failed to retrieve task: ${(error as Error).message}`);</span>
 <span class="cstat-no" title="statement not covered" >	}</span>
 <span class="cstat-no" title="statement not covered" >}</span>
 &nbsp;
-export const createNewTask = <span class="fstat-no" title="function not covered" >async (task: Omit&lt;Task, 'id' | 'isCompleted'&gt;) =&gt; {</span>
+export const createNewTask = <span class="fstat-no" title="function not covered" >async (task: Omit&lt;Task, 'id' | 'isCompleted'&gt;): Promise&lt;ApiResponse&lt;Task | null&gt;&gt; =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >	try {</span>
 <span class="cstat-no" title="statement not covered" >		const response = await createTask(task);</span>
 <span class="cstat-no" title="statement not covered" >		toast.success("Task created successfully");</span>
 <span class="cstat-no" title="statement not covered" >		return {success: true, result: response};</span>
 <span class="cstat-no" title="statement not covered" >	} catch (error) {</span>
-<span class="cstat-no" title="statement not covered" >		toast.error(`Failed to create task: ${(error as Error).message}`);</span>
-<span class="cstat-no" title="statement not covered" >		return { success: false, result: null };</span>
+<span class="cstat-no" title="statement not covered" >		return handleError(`Failed to create task: ${(error as Error).message}`);</span>
 <span class="cstat-no" title="statement not covered" >	}</span>
 <span class="cstat-no" title="statement not covered" >}</span>
 &nbsp;
-export const editTask = <span class="fstat-no" title="function not covered" >async (task: Omit&lt;Task, 'id'&gt;, taskId: string) =&gt; {</span>
+export const editTask = <span class="fstat-no" title="function not covered" >async (task: Omit&lt;Task, 'id'&gt;, taskId: string): Promise&lt;ApiResponse&lt;Task | null&gt;&gt; =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >	try {</span>
 <span class="cstat-no" title="statement not covered" >		const response = await updateTask(taskId, task);</span>
 <span class="cstat-no" title="statement not covered" >		toast.success("Task updated successfully");</span>
 <span class="cstat-no" title="statement not covered" >		return {success: true, result: response};</span>
 <span class="cstat-no" title="statement not covered" >	} catch (error) {</span>
-<span class="cstat-no" title="statement not covered" >		toast.error(`Failed to update task: ${(error as Error).message}`);</span>
-<span class="cstat-no" title="statement not covered" >		return { success: false, result: null };</span>
+<span class="cstat-no" title="statement not covered" >		return handleError(`Failed to update task: ${(error as Error).message}`);</span>
 <span class="cstat-no" title="statement not covered" >	}</span>
 <span class="cstat-no" title="statement not covered" >}</span>
 &nbsp;
-export const deleteTaskItem = <span class="fstat-no" title="function not covered" >async (taskId: string) =&gt; {</span>
+export const deleteTaskItem = <span class="fstat-no" title="function not covered" >async (taskId: string): Promise&lt;ApiResponse&lt;null&gt;&gt; =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >	try {</span>
 <span class="cstat-no" title="statement not covered" >		await deleteTask(taskId);</span>
 <span class="cstat-no" title="statement not covered" >		toast.success("Task deleted successfully");</span>
 <span class="cstat-no" title="statement not covered" >		return { success: true };</span>
 <span class="cstat-no" title="statement not covered" >	} catch (error) {</span>
-<span class="cstat-no" title="statement not covered" >		toast.error(`Failed to delete task: ${(error as Error).message}`);</span>
-<span class="cstat-no" title="statement not covered" >		return { success: false };</span>
+<span class="cstat-no" title="statement not covered" >		return handleError(`Failed to delete task: ${(error as Error).message}`);</span>
 <span class="cstat-no" title="statement not covered" >	}</span>
 <span class="cstat-no" title="statement not covered" >}</span></pre></td></tr></table></pre>
 
@@ -235,7 +235,7 @@ export const deleteTaskItem = <span class="fstat-no" title="function not covered
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-10-08T16:12:33.587Z
+                at 2025-10-09T09:12:54.381Z
             </div>
         <script src="../prettify.js"></script>
         <script>
